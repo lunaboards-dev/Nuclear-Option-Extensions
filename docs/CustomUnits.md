@@ -51,7 +51,7 @@ The ID that shows up if the threat is propertly identified. Should not be longer
 ```jsonc
 {
     // Always 0.
-    "verison": 0,
+    "version": 0,
     // Always "unit".
     "deftype": "unit",
     // Internal unit name. The Ifrit's is "Multirole1"

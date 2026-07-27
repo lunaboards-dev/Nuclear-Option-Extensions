@@ -16,12 +16,13 @@ class RespawnTime : MonoBehaviour
 
     void Awake()
     {
-        holder = new GameObject("NOXRespawnTimer");
+        holder = gameObject;
         text = holder.AddComponent<Text>();
         tf = holder.GetComponent<RectTransform>();
         text.alignment = TextAnchor.MiddleCenter;
         text.font = Resources.UIFont;
         text.fontSize = 15;
+        text.raycastTarget = false;
     }
 
     void InternalAttach(AircraftSelectionMenu menu)
@@ -90,7 +91,8 @@ class RespawnTime : MonoBehaviour
 
     internal static void Attach(AircraftSelectionMenu menu)
     {
-        var rt = menu.gameObject.AddComponent<RespawnTime>();
+        var holder = new GameObject("NOXRespawnTimer");
+        var rt = holder.AddComponent<RespawnTime>();
         rt.InternalAttach(menu);
     }
 }

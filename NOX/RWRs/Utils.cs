@@ -68,6 +68,7 @@ static class Utils
 
     public static string RandomLetter()
     {
+        
         char letter = (char)('A' + UnityEngine.Random.RandomRangeInt(0, 26));
         return letter.ToString();
     }

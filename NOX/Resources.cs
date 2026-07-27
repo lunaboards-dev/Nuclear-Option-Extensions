@@ -1,4 +1,6 @@
+using System;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using BepInEx;
 using UnityEngine;
@@ -88,13 +90,21 @@ public static class Resources
 
     public static void AllFonts()
     {
-        
+        var fonts = UnityEngine.Resources.FindObjectsOfTypeAll<Font>();
+        foreach (var font in fonts)
+        {
+            if (font.fontNames.Contains("Brass Mono"))
+            {
+                Font = font;
+                return;
+            }
+        }
         // ugly hack
-        Font fnt = SceneSingleton<HeadMountedDisplay>.i?.gameObject.GetComponentInChildren<HUDApp>()?.gameObject.GetComponentInChildren<Text>().font;
+        /* Font fnt = SceneSingleton<HeadMountedDisplay>.i?.gameObject.GetComponentInChildren<HUDApp>()?.gameObject.GetComponentInChildren<Text>().font;
         if (fnt != null)
         {
             Font = fnt;
-        }
+        } */
     }
 
     public static void LoadCrazy()

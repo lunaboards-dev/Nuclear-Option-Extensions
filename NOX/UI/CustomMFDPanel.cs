@@ -69,8 +69,8 @@ abstract class CustomMFDPanel
                     if (fright > -1)
                     {
                         rightScreens[fright] = screen;
-                        screen.label = rightButtons[fright].gameObject.GetChildComponentByName<Text>("Label");
-                        screen.highlight = rightButtons[fright].gameObject.GetChildComponentByName<Image>("Highlight");
+                        //screen.label = rightButtons[fright].gameObject.GetChildComponentByName<Text>("Label");
+                        //screen.highlight = rightButtons[fright].gameObject.GetChildComponentByName<Image>("Highlight");
                         button = rightButtons[fright];
                         button.interactable = true;
                         button.enabled = true;
@@ -78,8 +78,8 @@ abstract class CustomMFDPanel
                     } else if (fleft > -1)
                     {
                         leftScreens[fleft] = screen;
-                        screen.label = leftButtons[fleft].gameObject.GetChildComponentByName<Text>("Label");
-                        screen.highlight = rightButtons[fright].gameObject.GetChildComponentByName<Image>("Highlight");
+                        //screen.label = leftButtons[fleft].gameObject.GetChildComponentByName<Text>("Label");
+                        //screen.highlight = rightButtons[fright].gameObject.GetChildComponentByName<Image>("Highlight");
                         button = leftButtons[fleft];
                         button.interactable = true;
                         button.enabled = true;
@@ -122,7 +122,7 @@ abstract class CustomMFDPanel
             app.shortName = instance.Label;
             FindFirstFree(app);
             instance.panel_inner = inner;
-            instance.label = app.label;
+            //instance.label = app.label;
             title_txt.text = instance.Title;
             title_txt.font = Resources.UIFont;
             title_txt.fontSize = 30;

@@ -1,0 +1,14 @@
+{
+    "version": 0,
+    "deftype": "unit",
+    "name": "VTOLTrainer1",
+    "rwr": {
+        "type": "fighter"
+    },
+    "threat": {
+        "band": "I",
+        "type": "air intercept",
+        "id": "VT7",
+        "groups": ["fighter", "vt7", "bdf"]
+    }
+}

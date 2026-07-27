@@ -9,7 +9,7 @@ public class RWRDisplay : MonoBehaviour
     [LuaCall("RWRDisplay", "contact", true)]
     public static int lua_newcontact(ScriptEnv L)
     {
-        var display = L.CheckObject<RWRDisplay>(1, "RWRDisplay");
+        var display = L.CheckGCTrackedObject<RWRDisplay>(1, "RWRDisplay");
         return 0;
     }
 
