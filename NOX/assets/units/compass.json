@@ -3,9 +3,6 @@
     "deftype": "unit",
     "name": "trainer",
     "rwr": {
-        "type": "mask",
-        "elevation": false,
-        "mask": [],
-        "name": "SkyEye 200"
+        "type": "helicopter"
     }
 }
