@@ -11,6 +11,7 @@ using BepInEx.Logging;
 using HarmonyLib;
 using NOX.Hooks;
 using NOX.Manager;
+using NOX.RWRs;
 using NOX.Scripting;
 using NuclearOption.Networking;
 using Steamworks;
@@ -109,6 +110,20 @@ public class Plugin : BaseUnityPlugin
         AudioManager.Build();
         ScriptEnv.Setup();
         RWRs.Loader.LoadNOXConfigs();
+
+        // FUN FACT: WE CAN JUST TELL COMBATHUD TO RUN THIS
+        CombatHUD.onSetAircraft += CombatHudSetAircraft;
+    }
+
+    static void CombatHudSetAircraft(CombatHUD hud)
+    {
+        Plugin.LocalUnit = hud.aircraft;
+        Plugin.Logger.LogInfo($"Aircraft set to: {Plugin.LocalUnit}");
+        if (Plugin.RWR) {
+            RWRHud.Instance?.Reset();
+            RWRHelper.RegisterRWREvents();
+        }
+        UI.HUDMarker.ClearLabels();
     }
 
     internal static List<ConfigEntry<Color>> PlayerColors = [];
