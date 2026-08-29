@@ -134,3 +134,5 @@ _NCrunch*
 
 **/Test.cs
 NOX/assets/beta_testers.txt
+deps/**
+!deps/.gitcreate

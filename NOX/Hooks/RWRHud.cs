@@ -18,7 +18,7 @@ public class RWRHud
         if (!Plugin.RWR) return;
         UI.HUDMarker.Markers.Clear();
         Instance = null;
-        Resources.AllFonts();
+        //Resources.AllFonts();
         target = new GameObject("NOX_RWRDisplay");
         HeadMountedDisplay disp = SceneSingleton<HeadMountedDisplay>.i;
         Instance = target.AddComponent<RWRDisplay>();

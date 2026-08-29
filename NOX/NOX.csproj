@@ -74,6 +74,12 @@
     <Reference Include="UniTask">
       <HintPath>$(GameDirectory)/NuclearOption_Data/Managed/UniTask.dll</HintPath>
     </Reference>
+    <Reference Include="Rewired_Core">
+      <HintPath>$(GameDirectory)/NuclearOption_Data/Managed/Rewired_Core.dll</HintPath>
+    </Reference>
+    <Reference Include="InputFramework">
+      <HintPath>../deps/InputFramework.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">

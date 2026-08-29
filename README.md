@@ -4,6 +4,9 @@
 
 **FIRST:** Try disabling mods by Hellcat92, or any other mod that doesn't have public source code. No source = no support.
 
+## AI code policy
+I use absolutely ZERO AI for my projects. Everything here is natural stupidity.
+
 ## Squad markers
 
 ## RWR

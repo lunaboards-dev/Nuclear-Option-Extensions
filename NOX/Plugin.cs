@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
@@ -9,14 +10,18 @@ using BepInEx.Bootstrap;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
+using InputFramework;
 using NOX.Hooks;
 using NOX.Manager;
 using NOX.RWRs;
 using NOX.Scripting;
 using NuclearOption.Networking;
+using NuclearOption.UIStyleSystem;
+using Rewired;
 using Steamworks;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 namespace NOX;
 
@@ -55,6 +60,9 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<float> RWROffsetY;
     internal static ConfigEntry<float> RWRScaling;
     internal static ConfigEntry<int> HTTPPort;
+    internal static PanelSettings DefaultPS;
+    internal static StyleSheet NOXStyle;
+    internal static AssetBundle Bundle;
 
     #endregion Config keys
 
@@ -113,6 +121,51 @@ public class Plugin : BaseUnityPlugin
 
         // FUN FACT: WE CAN JUST TELL COMBATHUD TO RUN THIS
         CombatHUD.onSetAircraft += CombatHudSetAircraft;
+        ExtraInputManager.RegisterAction("NOX Radar Cursor X", Rewired.InputActionType.Axis);
+        ExtraInputManager.RegisterAction("NOX Radar Cursor Y", Rewired.InputActionType.Axis);
+        ExtraInputManager.RegisterAction("NOX Radar Cursor Lock", Rewired.InputActionType.Button);
+        ExtraInputManager.RegisterAction("NOX Radar Boresight", Rewired.InputActionType.Button);
+        //ReInput.players.SystemPlayer.AddInputEventDelegate()
+        // find asset bundle
+        string bundlePath = Path.Combine(Path.GetDirectoryName(Info.Location), "assets/nox");
+
+        if (!File.Exists(bundlePath))
+        {
+            Logger.LogError($"AssetBundle not found at: {bundlePath}");
+            return;
+        }
+
+        AssetBundle bundle = AssetBundle.LoadFromFile(bundlePath);
+        Bundle = bundle;
+
+        if (bundle == null)
+        {
+            Logger.LogError("Failed to load AssetBundle!");
+            return;
+        }
+
+        Logger.LogInfo("AssetBundle loaded successfully!");
+        foreach (var name in bundle.GetAllAssetNames())
+        {
+            Logger.LogDebug($"Asset: {name}");
+        }
+
+        DefaultPS = bundle.LoadAsset<PanelSettings>("Assets/UI Toolkit/PanelSettings.asset");
+        if (DefaultPS == null)
+        {
+            Logger.LogError($"Failed to load PS!");
+        }
+
+    }
+
+    internal static T LoadBundleAsset<T>(string path) where T : UnityEngine.Object
+    {
+        T v = Bundle.LoadAsset<T>(path);
+        if (v == null)
+        {
+            Logger.LogError($"Failed to load {path} ({typeof(T).FullName})");
+        }
+        return v;
     }
 
     static void CombatHudSetAircraft(CombatHUD hud)

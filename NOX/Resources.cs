@@ -90,15 +90,20 @@ public static class Resources
 
     public static void AllFonts()
     {
+        if (Font != UIFont) return;
+        Plugin.Logger.LogDebug("Fonts: ");
         var fonts = UnityEngine.Resources.FindObjectsOfTypeAll<Font>();
         foreach (var font in fonts)
         {
+            Plugin.Logger.LogDebug($"- FONT: {font.fontNames}");
             if (font.fontNames.Contains("Brass Mono"))
             {
                 Font = font;
                 return;
             }
         }
+        Plugin.Logger.LogDebug("End fonts");
+
         // ugly hack
         /* Font fnt = SceneSingleton<HeadMountedDisplay>.i?.gameObject.GetComponentInChildren<HUDApp>()?.gameObject.GetComponentInChildren<Text>().font;
         if (fnt != null)

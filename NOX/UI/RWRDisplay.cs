@@ -67,6 +67,7 @@ public class RWRDisplay : MonoBehaviour
 
     void Awake()
     {
+        Resources.AllFonts();
         // Set up transform
         Tf = gameObject.AddComponent<RectTransform>();
         Tf.pivot = new Vector2(1, 1);
